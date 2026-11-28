@@ -4,7 +4,7 @@ defmodule HelloSocketsWeb.PingChannelTest do
   setup do
     {:ok, _, socket} =
       HelloSocketsWeb.UserSocket
-      |> socket("user_id", %{some: :assign})
+      |> socket("user_id", %{user_id: "lobby"})
       |> subscribe_and_join(HelloSocketsWeb.PingChannel, "ping:lobby")
 
     %{socket: socket}

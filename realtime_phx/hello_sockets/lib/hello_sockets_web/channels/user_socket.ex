@@ -28,6 +28,10 @@ defmodule HelloSocketsWeb.UserSocket do
   # performing token verification on connect.
   @impl true
   def connect(_params, socket, _connect_info) do
+    HelloSockets.Statix.increment("socket_connect", 1,
+      tags: ["status:success", "socket:UserSocket"]
+    )
+
     {:ok, socket}
   end
 

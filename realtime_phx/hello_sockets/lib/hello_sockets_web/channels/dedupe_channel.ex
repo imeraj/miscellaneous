@@ -4,6 +4,7 @@ defmodule HelloSocketsWeb.DedupeChannel do
   intercept ["dedupe"]
 
   def join(_topic, _payload, socket) do
+    channel_join_increment("success")
     {:ok, socket}
   end
 
@@ -28,17 +29,19 @@ defmodule HelloSocketsWeb.DedupeChannel do
   end
 
   def handle_info(:send_buffer, %{assigns: %{buffer: buffer}} = socket) do
-    buffer
-    |> Enum.reverse()
-    |> Enum.uniq()
-    |> Enum.each(&push(socket, "number", %{value: &1}))
+    HelloSockets.Statix.measure("DedupeChannel.send_buffer", fn ->
+      buffer
+      |> Enum.reverse()
+      |> Enum.uniq()
+      |> Enum.each(&push(socket, "number", %{value: &1}))
 
-    new_socket =
-      socket
-      |> assign(:buffer, [])
-      |> assign(:awaiting_buffer?, false)
+      new_socket =
+        socket
+        |> assign(:buffer, [])
+        |> assign(:awaiting_buffer?, false)
 
-    {:noreply, new_socket}
+      {:noreply, new_socket}
+    end)
   end
 
   defp enqueue_send_buffer(%{assigns: %{awaiting_buffer?: true}} = socket), do: socket
@@ -46,5 +49,11 @@ defmodule HelloSocketsWeb.DedupeChannel do
   defp enqueue_send_buffer(socket) do
     Process.send_after(self(), :send_buffer, 1000)
     assign(socket, :awaiting_buffer?, true)
+  end
+
+  defp channel_join_increment(status) do
+    HelloSockets.Statix.increment("channel_join", 1,
+      tags: ["status:#{status}", "channel:DedupeChannel"]
+    )
   end
 end
