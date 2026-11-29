@@ -27,10 +27,11 @@ defmodule Sneakers23Web do
 
   def controller do
     quote do
-      use Phoenix.Controller, namespace: Sneakers23Web
+      use Phoenix.Controller, formats: [html: "View", json: "View"]
+      plug :put_layout, html: {Sneakers23Web.LayoutView, :app}
 
       import Plug.Conn
-      import Sneakers23Web.Gettext
+      use Gettext, backend: Sneakers23Web.Gettext
       alias Sneakers23Web.Router.Helpers, as: Routes
     end
   end
@@ -45,10 +46,10 @@ defmodule Sneakers23Web do
       import Phoenix.Controller, only: [get_flash: 1, get_flash: 2, view_module: 1]
 
       # Use all HTML functionality (forms, tags, etc)
-      use Phoenix.HTML
+      use PhoenixHTMLHelpers
 
       import Sneakers23Web.ErrorHelpers
-      import Sneakers23Web.Gettext
+      use Gettext, backend: Sneakers23Web.Gettext
       alias Sneakers23Web.Router.Helpers, as: Routes
     end
   end
@@ -64,7 +65,7 @@ defmodule Sneakers23Web do
   def channel do
     quote do
       use Phoenix.Channel
-      import Sneakers23Web.Gettext
+      use Gettext, backend: Sneakers23Web.Gettext
     end
   end
 

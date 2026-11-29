@@ -6,4 +6,4 @@
  * We make no guarantees that this code is fit for any purpose.
  * Visit http://www.pragmaticprogrammer.com/titles/sbsockets for more book information.
 ***/
-import css from "../css/app.css"
+import "../css/app.css"

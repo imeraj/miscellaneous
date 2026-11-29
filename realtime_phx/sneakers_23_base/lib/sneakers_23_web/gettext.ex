@@ -13,7 +13,7 @@ defmodule Sneakers23Web.Gettext do
   By using [Gettext](https://hexdocs.pm/gettext),
   your module gains a set of macros for translations, for example:
 
-      import Sneakers23Web.Gettext
+      use Gettext, backend: Sneakers23Web.Gettext
 
       # Simple translation
       gettext("Here is the string to translate")
@@ -28,5 +28,5 @@ defmodule Sneakers23Web.Gettext do
 
   See the [Gettext Docs](https://hexdocs.pm/gettext) for detailed usage.
   """
-  use Gettext, otp_app: :sneakers_23
+  use Gettext.Backend, otp_app: :sneakers_23
 end

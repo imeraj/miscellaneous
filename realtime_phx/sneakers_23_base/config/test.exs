@@ -6,7 +6,7 @@
 # We make no guarantees that this code is fit for any purpose.
 # Visit http://www.pragmaticprogrammer.com/titles/sbsockets for more book information.
 #---
-use Mix.Config
+import Config
 
 # Configure your database
 config :sneakers_23, Sneakers23.Repo,
@@ -23,4 +23,4 @@ config :sneakers_23, Sneakers23Web.Endpoint,
   server: false
 
 # Print only warnings and errors during test
-config :logger, level: :warn
+config :logger, level: :warning
