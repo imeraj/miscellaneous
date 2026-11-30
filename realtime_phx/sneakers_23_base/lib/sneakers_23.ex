@@ -15,4 +15,5 @@ defmodule Sneakers23 do
   if it comes from the database, an external API or others.
   """
   defdelegate notify_product_released(product), to: Sneakers23Web.ProductChannel
+  defdelegate notify_item_stock_change(opts), to: Sneakers23Web.ProductChannel
 end
