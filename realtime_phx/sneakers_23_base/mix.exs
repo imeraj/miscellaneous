@@ -53,7 +53,8 @@ defmodule Sneakers23.MixProject do
       {:phoenix_live_reload, "~> 1.7", only: :dev},
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.4"},
-      {:plug_cowboy, "~> 2.9"}
+      {:plug_cowboy, "~> 2.9"},
+      {:hound, "~> 1.0"}
     ]
   end
 
