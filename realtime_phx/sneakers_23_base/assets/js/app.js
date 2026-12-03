@@ -9,6 +9,7 @@
 import "../css/app.css"
 import { productSocket } from "./socket"
 import dom from "./dom"
+import cart from "./cart"
 
 const productIds = dom.getProductIds()
 
@@ -32,5 +33,19 @@ function setupProductChanel(socket, productId) {
   dom.updateItemLevel(item_id, level)
  })
 }
+
+const cartChannel = cart.setupCartChannel(productSocket, window.cartId, {
+  onCartChange: (newCart) => {
+   dom.renderCartHtml(newCart)
+  }
+})
+
+dom.onItemClick((itemId) => {
+  cart.addCartItem(cartChannel, itemId)
+})
+
+dom.onItemRemoveClick((itemId) => {
+  cart.removeCartItem(cartChannel, itemId)
+})
 
 
