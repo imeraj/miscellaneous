@@ -49,6 +49,7 @@ defmodule Sneakers23.Inventory do
     {:ok, old_item} = CompleteProduct.get_item_by_id(old_inv, item_id)
     {:ok, item} = CompleteProduct.get_item_by_id(inv, item_id)
     Sneakers23.notify_item_stock_change(previous_item: old_item, current_item: item)
+    Sneakers23.notify_local_item_stock_change(item)
 
     :ok
   end

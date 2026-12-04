@@ -10,6 +10,7 @@ defmodule Sneakers23Web.ShoppingCartChannel do
     cart = get_cart(params)
     socket = assign(socket, :cart, cart)
     send(self(), :send_cart)
+    enqueue_cart_subscriptions(cart)
 
     {:ok, socket}
   end
@@ -20,10 +21,26 @@ defmodule Sneakers23Web.ShoppingCartChannel do
     {:noreply, socket}
   end
 
+  def handle_info({:subscribe, item_id}, socket) do
+    Phoenix.PubSub.subscribe(Sneakers23.PubSub, "item_out:#{item_id}")
+    {:noreply, socket}
+  end
+
+  def handle_info({:unsubscribe, item_id}, socket) do
+    Phoenix.PubSub.unsubscribe(Sneakers23.PubSub, "item_out:#{item_id}")
+    {:noreply, socket}
+  end
+
+  def handle_info({:item_out, _item_id}, %{assigns: %{cart: cart}} = socket) do
+    push(socket, "cart", Sneakers23Web.Views.CartView.cart_to_map(cart))
+    {:noreply, socket}
+  end
+
   @impl true
   def handle_in("add_item", %{"item_id" => id}, socket = %{assigns: %{cart: cart}}) do
     case Checkout.add_item_to_cart(cart, String.to_integer(id)) do
       {:ok, new_cart} ->
+        send(self(), {:subscribe, id})
         broadcast_cart(new_cart, socket, added: [id])
         socket = assign(socket, :cart, new_cart)
         {:reply, {:ok, Sneakers23Web.Views.CartView.cart_to_map(new_cart)}, socket}
@@ -37,6 +54,7 @@ defmodule Sneakers23Web.ShoppingCartChannel do
   def handle_in("remove_item", %{"item_id" => id}, socket = %{assigns: %{cart: cart}}) do
     case Checkout.remove_item_from_cart(cart, String.to_integer(id)) do
       {:ok, new_cart} ->
+        send(self(), {:unsubscribe, id})
         broadcast_cart(new_cart, socket, removed: [id])
         socket = assign(socket, :cart, new_cart)
         {:reply, {:ok, Sneakers23Web.Views.CartView.cart_to_map(new_cart)}, socket}
@@ -48,11 +66,25 @@ defmodule Sneakers23Web.ShoppingCartChannel do
 
   @impl true
   def handle_out("cart_updated", params, socket) do
+    modify_subscriptions(params)
     cart = get_cart(params)
     socket = assign(socket, :cart, cart)
 
     push(socket, "cart", Sneakers23Web.Views.CartView.cart_to_map(cart))
     {:noreply, socket}
+  end
+
+  defp modify_subscriptions(%{"added" => added, "removed" => removed}) do
+    Enum.each(added, &send(self(), {:subscribe, &1}))
+    Enum.each(removed, &send(self(), {:unsubscribe, &1}))
+  end
+
+  defp enqueue_cart_subscriptions(cart) do
+    cart
+    |> Checkout.cart_item_ids()
+    |> Enum.map(fn id ->
+      send(self(), {:subscribe, id})
+    end)
   end
 
   defp broadcast_cart(cart, socket, opts) do
