@@ -10,15 +10,18 @@ import {Socket} from "phoenix"
 //   MIX_ENV=dev mix run -e 'IO.puts Phoenix.Token.sign(HelloSocketsWeb.Endpoint, "salt identifier", 1)'
 //
 // In a real app, have your auth layer provide the token (e.g. window.userToken).
-let socket = new Socket("/auth_socket", {params: {token: window.authToken}})
-socket.connect()
+let authSocket = new Socket("/auth_socket", {params: {token: window.authToken}})
+authSocket.connect()
 
-let recurringChannel = socket.channel("recurring", {})
+let recurringChannel = authSocket.channel("recurring", {})
 
 recurringChannel.on("new_token", (payload) => {
   console.log("received new auth token", payload)  
 })
 
 recurringChannel.join()
+
+let trackedChannel = authSocket.channel("tracked")
+trackedChannel.join()
 
 export default socket

@@ -12,6 +12,7 @@ defmodule HelloSocketsWeb.AuthSocket do
 
   channel("ping:*", HelloSocketsWeb.PingChannel)
   channel("recurring", HelloSocketsWeb.RecurringChannel)
+  channel("tracked", HelloSocketsWeb.TrackedChannel)
 
   # Socket params are passed from the client and can
   # be used to verify and authenticate a user. After

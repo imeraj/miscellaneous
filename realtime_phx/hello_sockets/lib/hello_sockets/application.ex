@@ -16,7 +16,8 @@ defmodule HelloSockets.Application do
       # Start a worker by calling: HelloSockets.Worker.start_link(arg)
       # {HelloSockets.Worker, arg},
       # Start to serve requests, typically the last entry
-      HelloSocketsWeb.Endpoint
+      HelloSocketsWeb.Endpoint,
+      {HelloSocketsWeb.Channels.UserTracker, [pool_size: :erlang.system_info(:schedulers_online)]}
     ]
 
     # See https://elixir.hexdocs.pm/Supervisor.html
