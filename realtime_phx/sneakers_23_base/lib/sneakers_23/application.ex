@@ -16,7 +16,8 @@ defmodule Sneakers23.Application do
       Sneakers23.Repo,
       {Phoenix.PubSub, name: Sneakers23.PubSub},
       Sneakers23Web.Endpoint,
-      Sneakers23.Inventory
+      Sneakers23.Inventory,
+      {Sneakers23Web.CartTracker, [pool_size: :erlang.system_info(:schedulers_online)]}
     ]
 
     opts = [strategy: :one_for_one, name: Sneakers23.Supervisor]

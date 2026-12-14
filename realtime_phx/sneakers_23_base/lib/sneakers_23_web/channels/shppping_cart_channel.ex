@@ -12,6 +12,10 @@ defmodule Sneakers23Web.ShoppingCartChannel do
     send(self(), :send_cart)
     enqueue_cart_subscriptions(cart)
 
+    socket = socket |> assign(:cart_id, id) |> assign(:page, Map.get(params, "page", nil))
+
+    send(self(), :after_join)
+
     {:ok, socket}
   end
 
@@ -33,6 +37,16 @@ defmodule Sneakers23Web.ShoppingCartChannel do
 
   def handle_info({:item_out, _item_id}, %{assigns: %{cart: cart}} = socket) do
     push(socket, "cart", Sneakers23Web.Views.CartView.cart_to_map(cart))
+    {:noreply, socket}
+  end
+
+  def handle_info(:after_join, %{assigns: %{cart: cart, cart_id: id, page: page}} = socket) do
+    {:ok, _} = Sneakers23Web.CartTracker.track_cart(socket, %{cart: cart, id: id, page: page})
+    {:noreply, socket}
+  end
+
+  def handle_info(:update_tracked_cart, %{assigns: %{cart: cart, cart_id: id}} = socket) do
+    {:ok, _} = Sneakers23Web.CartTracker.update_cart(socket, %{cart: cart, id: id})
     {:noreply, socket}
   end
 
@@ -71,6 +85,8 @@ defmodule Sneakers23Web.ShoppingCartChannel do
     socket = assign(socket, :cart, cart)
 
     push(socket, "cart", Sneakers23Web.Views.CartView.cart_to_map(cart))
+    send(self(), :update_tracked_cart)
+
     {:noreply, socket}
   end
 
