@@ -15,13 +15,12 @@ defmodule Sneakers23Web.Router do
     plug :fetch_flash
     plug :protect_from_forgery
     plug :put_secure_browser_headers
-
     plug Sneakers23Web.Plugs.CardIdPlug
   end
 
   pipeline :admin do
     plug BasicAuth, use_config: {:sneakers_23, :admin_auth}
-    plug :put_layout, {Sneakers23Web.LayoutView, :admin}
+    plug :put_layout, html: {Sneakers23Web.LayoutView, :admin}
   end
 
   pipeline :api do

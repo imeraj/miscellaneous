@@ -27,8 +27,9 @@ defmodule Sneakers23Web do
 
   def controller do
     quote do
-      use Phoenix.Controller, formats: [html: "View", json: "View"]
-      plug :put_layout, html: {Sneakers23Web.LayoutView, :app}
+      use Phoenix.Controller,
+        formats: [html: "View", json: "View"],
+        layouts: [html: {Sneakers23Web.LayoutView, :app}]
 
       import Plug.Conn
       use Gettext, backend: Sneakers23Web.Gettext
