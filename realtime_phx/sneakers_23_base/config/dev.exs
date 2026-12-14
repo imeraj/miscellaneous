@@ -8,6 +8,12 @@
 # ---
 import Config
 
+config :sneakers_23,
+  admin_auth: [
+    username: "admin",
+    password: "password"
+  ]
+
 # Configure your database
 config :sneakers_23, Sneakers23.Repo,
   username: "postgres",

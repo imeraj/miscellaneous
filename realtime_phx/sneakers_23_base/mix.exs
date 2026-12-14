@@ -54,6 +54,7 @@ defmodule Sneakers23.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.4"},
       {:plug_cowboy, "~> 2.9"},
+      {:basic_auth, "~> 2.2"},
       {:hound, "~> 1.0"}
     ]
   end
