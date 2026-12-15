@@ -57,6 +57,7 @@ defmodule Sneakers23Web.ShoppingCartChannel do
         send(self(), {:subscribe, id})
         broadcast_cart(new_cart, socket, added: [id])
         socket = assign(socket, :cart, new_cart)
+        send(self(), :update_tracked_cart)
         {:reply, {:ok, Sneakers23Web.Views.CartView.cart_to_map(new_cart)}, socket}
 
       {:error, :duplicate_item} ->
@@ -71,6 +72,7 @@ defmodule Sneakers23Web.ShoppingCartChannel do
         send(self(), {:unsubscribe, id})
         broadcast_cart(new_cart, socket, removed: [id])
         socket = assign(socket, :cart, new_cart)
+        send(self(), :update_tracked_cart)
         {:reply, {:ok, Sneakers23Web.Views.CartView.cart_to_map(new_cart)}, socket}
 
       {:error, :not_found} ->
