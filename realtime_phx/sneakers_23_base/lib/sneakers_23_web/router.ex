@@ -12,7 +12,8 @@ defmodule Sneakers23Web.Router do
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
-    plug :fetch_flash
+    plug :fetch_live_flash
+    plug :put_root_layout, html: {Sneakers23Web.LayoutView, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
     plug Sneakers23Web.Plugs.CardIdPlug
@@ -31,6 +32,7 @@ defmodule Sneakers23Web.Router do
     pipe_through :browser
 
     get "/", ProductController, :index
+    live "/drops", Live.ProductPageLive
   end
 
   scope "/admin", Sneakers23Web.Admin do

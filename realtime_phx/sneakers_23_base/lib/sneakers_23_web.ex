@@ -46,12 +46,24 @@ defmodule Sneakers23Web do
       # Import convenience functions from controllers
       import Phoenix.Controller, only: [get_flash: 1, get_flash: 2, view_module: 1]
 
-      # Use all HTML functionality (forms, tags, etc)
-      use PhoenixHTMLHelpers
+      unquote(view_helpers())
+    end
+  end
 
-      import Sneakers23Web.ErrorHelpers
-      use Gettext, backend: Sneakers23Web.Gettext
-      alias Sneakers23Web.Router.Helpers, as: Routes
+  def live_view do
+    quote do
+      use Phoenix.LiveView,
+        layout: {Sneakers23Web.LayoutView, :app}
+
+      unquote(view_helpers())
+    end
+  end
+
+  def live_component do
+    quote do
+      use Phoenix.LiveComponent
+
+      unquote(view_helpers())
     end
   end
 
@@ -60,6 +72,7 @@ defmodule Sneakers23Web do
       use Phoenix.Router
       import Plug.Conn
       import Phoenix.Controller
+      import Phoenix.LiveView.Router
     end
   end
 
@@ -67,6 +80,23 @@ defmodule Sneakers23Web do
     quote do
       use Phoenix.Channel
       use Gettext, backend: Sneakers23Web.Gettext
+    end
+  end
+
+  defp view_helpers do
+    quote do
+      # Use all HTML functionality (forms, tags, etc)
+      use PhoenixHTMLHelpers
+
+      # Import LiveView helpers (live_render, live_component, live_patch, etc)
+      import Phoenix.LiveView.Helpers
+
+      # Import basic rendering functionality (render, render_layout, etc)
+      import Phoenix.View
+
+      import Sneakers23Web.ErrorHelpers
+      use Gettext, backend: Sneakers23Web.Gettext
+      alias Sneakers23Web.Router.Helpers, as: Routes
     end
   end
 

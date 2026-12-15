@@ -7,9 +7,20 @@
  * Visit http://www.pragmaticprogrammer.com/titles/sbsockets for more book information.
 ***/
 import "../css/app.css"
+import "phoenix_html"
+import {Socket} from "phoenix"
+import {LiveSocket} from "phoenix_live_view"
 import { productSocket } from "./socket"
 import dom from "./dom"
 import cart from "./cart"
+
+const csrfToken = document.querySelector("meta[name='csrf-token']")?.getAttribute("content")
+const liveSocket = new LiveSocket("/live", Socket, {
+  params: {_csrf_token: csrfToken}
+})
+
+liveSocket.connect()
+window.liveSocket = liveSocket
 
 const productIds = dom.getProductIds()
 
@@ -47,5 +58,3 @@ dom.onItemClick((itemId) => {
 dom.onItemRemoveClick((itemId) => {
   cart.removeCartItem(cartChannel, itemId)
 })
-
-

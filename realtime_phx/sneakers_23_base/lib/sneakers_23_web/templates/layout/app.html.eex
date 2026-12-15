@@ -1,31 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Sneakers23</title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&display=optional" rel="stylesheet">
-    <link rel="stylesheet" href="<%= Routes.static_path(@conn, "/css/app.css") %>"/>
-  </head>
-  <body>
-    <header>
-      <h2>Sneakers23</h2>
-    </header>
+<header>
+  <h2>Sneakers23</h2>
+</header>
 
-    <%= @inner_content %>
+<main>
+  <p class="alert alert-info" role="alert"><%= Phoenix.Flash.get(@flash, :info) %></p>
+  <p class="alert alert-danger" role="alert"><%= Phoenix.Flash.get(@flash, :error) %></p>
+  <%= @inner_content %>
+</main>
 
-    <%= if assigns[:cart_id] do %>
-      <div id="cart-container"></div>
+<%= if assigns[:cart_id] do %>
+  <div id="cart-container"></div>
 
-      <script type="text/javascript">
-        window.cartId = "<%= @cart_id %>"
-      </script>
-    <% end %>
-
-    <script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/app.js") %>"></script>
-  </body>
-</html>
-
-
-
+  <script type="text/javascript">
+    window.cartId = "<%= @cart_id %>"
+  </script>
+<% end %>

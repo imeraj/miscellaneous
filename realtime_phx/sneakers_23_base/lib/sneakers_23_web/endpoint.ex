@@ -9,6 +9,12 @@
 defmodule Sneakers23Web.Endpoint do
   use Phoenix.Endpoint, otp_app: :sneakers_23
 
+  @session_options [
+    store: :cookie,
+    key: "_sneakers_23_key",
+    signing_salt: "vQ36MbLa"
+  ]
+
   socket "/product_socket", Sneakers23Web.ProductSocket,
     websocket: true,
     longpoll: false
@@ -16,6 +22,8 @@ defmodule Sneakers23Web.Endpoint do
   socket "/admin_socket", Sneakers23Web.Admin.Socket,
     websocket: true,
     longpoll: false
+
+  socket "/live", Phoenix.LiveView.Socket, websocket: [connect_info: [session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #
@@ -49,10 +57,7 @@ defmodule Sneakers23Web.Endpoint do
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.
   # Set :encryption_salt if you would also like to encrypt it.
-  plug Plug.Session,
-    store: :cookie,
-    key: "_sneakers_23_key",
-    signing_salt: "vQ36MbLa"
+  plug Plug.Session, @session_options
 
   plug Sneakers23Web.Router
 end
