@@ -48,8 +48,23 @@ defmodule Sneakers23Web.Live.ProductPageLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(Sneakers23.PubSub, "inventory")
+    end
+
     {:ok, products} = Sneakers23.Inventory.get_complete_products()
 
     {:ok, assign(socket, :products, products)}
+  end
+
+  @impl true
+  def handle_info({:product_released, _product}, socket) do
+    {:ok, products} = Sneakers23.Inventory.get_complete_products()
+    {:noreply, assign(socket, :products, products)}
+  end
+
+  def handle_info({:item_stock_change, _payload}, socket) do
+    {:ok, products} = Sneakers23.Inventory.get_complete_products()
+    {:noreply, assign(socket, :products, products)}
   end
 end

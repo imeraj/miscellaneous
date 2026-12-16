@@ -23,8 +23,9 @@ liveSocket.connect()
 window.liveSocket = liveSocket
 
 const productIds = dom.getProductIds()
+const isLiveViewPage = !!document.querySelector("[data-phx-main]")
 
-if (productIds.length > 0) {
+if (!isLiveViewPage && productIds.length > 0) {
  productSocket.connect()
  productIds.forEach((id) => setupProductChanel(productSocket, id))
 }
@@ -45,16 +46,16 @@ function setupProductChanel(socket, productId) {
  })
 }
 
-const cartChannel = cart.setupCartChannel(productSocket, window.cartId, {
-  onCartChange: (newCart) => {
-   dom.renderCartHtml(newCart)
-  }
-})
-
-dom.onItemClick((itemId) => {
-  cart.addCartItem(cartChannel, itemId)
-})
-
-dom.onItemRemoveClick((itemId) => {
-  cart.removeCartItem(cartChannel, itemId)
-})
+// const cartChannel = cart.setupCartChannel(productSocket, window.cartId, {
+//   onCartChange: (newCart) => {
+//    dom.renderCartHtml(newCart)
+//   }
+// })
+// 
+// dom.onItemClick((itemId) => {
+//   cart.addCartItem(cartChannel, itemId)
+// })
+// 
+// dom.onItemRemoveClick((itemId) => {
+//   cart.removeCartItem(cartChannel, itemId)
+// })

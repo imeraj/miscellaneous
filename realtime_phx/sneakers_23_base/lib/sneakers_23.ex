@@ -14,8 +14,16 @@ defmodule Sneakers23 do
   Contexts are also responsible for managing your data, regardless
   if it comes from the database, an external API or others.
   """
-  defdelegate notify_product_released(product), to: Sneakers23Web.ProductChannel
-  defdelegate notify_item_stock_change(opts), to: Sneakers23Web.ProductChannel
+
+  def notify_product_released(product) do
+    Phoenix.PubSub.broadcast(Sneakers23.PubSub, "inventory", {:product_released, product})
+    Sneakers23Web.ProductChannel.notify_product_released(product)
+  end
+
+  def notify_item_stock_change(opts) do
+    Phoenix.PubSub.broadcast(Sneakers23.PubSub, "inventory", {:item_stock_change, opts})
+    Sneakers23Web.ProductChannel.notify_item_stock_change(opts)
+  end
 
   def notify_local_item_stock_change(%{available_count: 0, id: id}) do
     Phoenix.PubSub.local_broadcast(Sneakers23.PubSub, "item_out:#{id}", {:item_out, id})
